@@ -70,11 +70,12 @@ But I heard him exclaim, ere he drove out of sight—
 SCREEN_WIDTH = 72
 SCREEN_HEIGHT = 40
 LINE_HEIGHT = 8  # Default font is about 5x7, with a bit of spacing
+TOP_PADDING_LINES = 5  # Blank rows before poem appears
 
 # Scrolling state
 scroll_y = 0
 paused = False
-scroll_speed = 1.0  # Pixels per frame
+scroll_speed = 0.25  # Pixels per frame
 MIN_SPEED = 0.25
 MAX_SPEED = 8.0
 SPEED_INCREMENT = 0.25
@@ -104,7 +105,8 @@ def wrap_text(text, max_width):
     return lines
 
 # Prepare wrapped text lines
-text_lines = wrap_text(POEM_TEXT, SCREEN_WIDTH)
+wrapped_text = wrap_text(POEM_TEXT, SCREEN_WIDTH)
+text_lines = [""] * TOP_PADDING_LINES + wrapped_text
 total_height = len(text_lines) * LINE_HEIGHT
 
 # Button state tracking for debouncing
@@ -134,10 +136,10 @@ while True:
         paused = not paused
     
     # Speed controls
-    if thumby.dpadU.pressed() or thumby.dpadR.pressed():
+    if thumby.buttonU.pressed() or thumby.buttonR.pressed():
         scroll_speed = min(scroll_speed + SPEED_INCREMENT, MAX_SPEED)
     
-    if thumby.dpadD.pressed() or thumby.dpadL.pressed():
+    if thumby.buttonD.pressed() or thumby.buttonL.pressed():
         scroll_speed = max(scroll_speed - SPEED_INCREMENT, MIN_SPEED)
     
     # Update scroll position if not paused
