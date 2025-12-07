@@ -139,10 +139,10 @@ while True:
     
     # Speed controls
     if thumby.buttonU.pressed() or thumby.buttonR.pressed():
-        scroll_speed = min(scroll_speed + SPEED_INCREMENT, MAX_SPEED)
+        scroll_speed = max(scroll_speed - SPEED_INCREMENT, MIN_SPEED)
     
     if thumby.buttonD.pressed() or thumby.buttonL.pressed():
-        scroll_speed = max(scroll_speed - SPEED_INCREMENT, MIN_SPEED)
+        scroll_speed = min(scroll_speed + SPEED_INCREMENT, MAX_SPEED)
     
     # Update scroll position if not paused
     if not paused:

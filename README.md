@@ -12,8 +12,8 @@ This app displays the full text of the beloved Christmas poem as a continuous sc
 - **Automatic Scrolling**: Text scrolls smoothly and continuously
 - **Pause/Resume**: Press A or B button to pause/resume the scrolling
 - **Speed Control**: 
-  - Press D-pad Up or Right to speed up scrolling
-  - Press D-pad Down or Left to slow down scrolling
+  - Press D-pad Up or Right to slow down scrolling
+  - Press D-pad Down or Left to speed up scrolling
 - **Visual Indicator**: Small pause icon appears in the corner when paused
 - **Infinite Loop**: Poem automatically restarts when it reaches the end
 
@@ -28,10 +28,10 @@ This app displays the full text of the beloved Christmas poem as a continuous sc
 |--------|--------|
 | A Button | Toggle pause/resume |
 | B Button | Toggle pause/resume |
-| D-pad Up | Speed up scrolling |
-| D-pad Right | Speed up scrolling |
-| D-pad Down | Slow down scrolling |
-| D-pad Left | Slow down scrolling |
+| D-pad Up | Slow down scrolling |
+| D-pad Right | Slow down scrolling |
+| D-pad Down | Speed up scrolling |
+| D-pad Left | Speed up scrolling |
 
 ## Technical Details
 
