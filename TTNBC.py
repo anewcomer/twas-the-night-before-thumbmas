@@ -75,10 +75,10 @@ TOP_PADDING_LINES = 5  # Blank rows before poem appears
 # Scrolling state
 scroll_y = 0
 paused = False
-scroll_speed = 0.25  # Pixels per frame
-MIN_SPEED = 0.25
-MAX_SPEED = 8.0
-SPEED_INCREMENT = 0.25
+scroll_speed = 0.4  # Positive values scroll upward, negative scroll downward
+MIN_SPEED = -6.0
+MAX_SPEED = 6.0
+SPEED_INCREMENT = 0.1
 
 # Prepare text lines for display
 # Split into words and wrap them to fit the screen
@@ -108,6 +108,8 @@ def wrap_text(text, max_width):
 wrapped_text = wrap_text(POEM_TEXT, SCREEN_WIDTH)
 text_lines = [""] * TOP_PADDING_LINES + wrapped_text
 total_height = len(text_lines) * LINE_HEIGHT
+SCROLL_MIN = -SCREEN_HEIGHT
+SCROLL_MAX = total_height + SCREEN_HEIGHT
 
 # Button state tracking for debouncing
 button_states = {
@@ -146,8 +148,10 @@ while True:
     if not paused:
         scroll_y += scroll_speed
         # Loop back to the beginning when we've scrolled through everything
-        if scroll_y > total_height + SCREEN_HEIGHT:
+        if scroll_y > SCROLL_MAX:
             scroll_y = 0
+        elif scroll_y < SCROLL_MIN:
+            scroll_y = SCROLL_MAX
     
     # Clear display
     thumby.display.fill(0)
